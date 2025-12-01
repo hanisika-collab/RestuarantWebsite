@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      background-image: url('https://tse4.mm.bing.net/th?id=OIP.PD7elSN8uZfiyXvUd8E3JwHaEK&pid=Api&P=0&h=180');
+      background-size: auto;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #f28f48;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-size: 18px;
+      margin: 10px 0;
+      display: block;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #f28f48;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Order Food Online</h1>
+  
+  <div class="form-container">
+    <form id="deliveryForm">
+      <label for="food">Food Item</label>
+      <input type="text" id="food" placeholder="Enter food name" required>
+      
+      <label for="address">Delivery Address</label>
+      <input type="text" id="address" placeholder="Enter your address" required>
+      
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" required>
+      <textarea id="orderDetails" placeholder="Order Details" required></textarea>
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+  
+  <a href="index.html" class="back-btn">Back to Home</a>
+
+  <script>
+    
+    document.getElementById('deliveryForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const food = document.getElementById('food').value;
+  const address = document.getElementById('address').value;
+  const phone = document.getElementById('phone').value;
+
+  
+  try {
+    const response = await fetch('http://localhost:3000/api/Delivery', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ food, address, phone }),
+    });
+
+    if (response.ok) {
+      alert(`Order placed for ${food} to be delivered at ${address}.`);
+      window.location.href = 'index.html';
+    } else {
+      alert('Failed to place order.');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    alert('An error occurred while placing the order.');
+  }
+});
+    
+  </script>
+
+</body>
+</html>

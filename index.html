@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Website</title>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      background-image: url('https://sketchup.cgtips.org/wp-content/uploads/2023/03/9925.-Sketchup-Restaurant-Interior-Model-Download-scaled.jpg'); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: changeBackground 30s infinite reverse;
+    }
+    @keyframes changeBackground {
+      0% {
+        background-image: url('https://sketchup.cgtips.org/wp-content/uploads/2023/03/9925.-Sketchup-Restaurant-Interior-Model-Download-scaled.jpg');
+      }
+      25%{
+        background-image:('https://freerangestock.com/sample/173574/elegant-dish-in-a-fine-dining-setting.jpg');
+      }
+
+      50% {
+        background-image: url('https://www.productspeep.com/wp-content/uploads/2020/12/food-plating-techniques.jpg');
+      }
+      75% {
+        background-image: url('https://www.restaurantvanspeijk.nl/wp-content/uploads/2016/09/resized004.jpg');
+      }
+      100% {
+        background-image: url('https://wallpaperaccess.com/full/3692584.jpg');
+      }
+    }
+    .logo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200px; /* Adjust size as needed */
+      height: auto; /* Maintain aspect ratio */
+      z-index: 100;
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-family:'Lobster', cursive;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 80px;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      background-color:gold; 
+      color: rgb(5, 5, 5);
+    }
+
+    /* Chatbot */
+    .chatbot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 300px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .chatbox {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      padding: 5px;
+      background-color: #f9f9f9;
+    }
+
+    .chatbox p {
+      margin: 5px 0;
+    }
+
+    .chat-input {
+      width: 100%;
+      padding: 5px;
+    }
+
+  </style>
+</head>
+<body>
+  <img src="logo(7).png" alt="Logo" class="logo">
+
+  <!-- Content Section -->
+  <div class="content">
+    <h1 style="color:rgba(25, 249, 107, 0.786)">Welcome to Our Restaurant</h1>
+    <button onclick="window.location.href='about.html'">About</button>
+    <button onclick="window.location.href='menu.html'">View Menu</button>
+    <button onclick="window.location.href='contact.html'">Contact Us</button>
+    <button onclick="window.location.href='reservation.html'">Reservation</button>
+    <button onclick="window.location.href='online delivery.html'">Online Delivery</button>
+    <button onclick="window.location.href='feedback.html'">Feedback</button>
+    <button onclick="toggleChatbot()">Chat with Us</button>
+  </div>
+
+  <!-- Chatbot Container -->
+  <div id="chatbot" class="chatbot-container">
+    <h3>Chatbot</h3>
+    <div id="chatbox" class="chatbox"></div>
+    <input id="chatInput" class="chat-input" type="text" placeholder="Ask me anything..." oninput="enableSendButton()">
+    <button id="sendBtn" onclick="sendMessage()" disabled>Send</button>
+    <button onclick="toggleChatbot()">Close</button>
+  </div>
+
+  <script>
+    function toggleChatbot() {
+      const chatbot = document.getElementById('chatbot');
+      chatbot.style.display = chatbot.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function enableSendButton() {
+      const message = document.getElementById('chatInput').value;
+      document.getElementById('sendBtn').disabled = !message.trim();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const chatbox = document.getElementById('chatbox');
+      const message = input.value;
+      if (message.trim() !== '') {
+        chatbox.innerHTML += `<p><strong>You:</strong> ${message}</p>`;
+        input.value = '';
+        chatbox.scrollTop = chatbox.scrollHeight;
+        
+        // Simulate a response from the chatbot
+        setTimeout(() => {
+          chatbox.innerHTML += `<p><strong>Chatbot:</strong> ${getBotResponse(message)}</p>`;
+          chatbox.scrollTop = chatbox.scrollHeight;
+        }, 500);
+      }
+    }
+
+    function getBotResponse(message) {
+      message = message.toLowerCase();
+      if (message.includes("menu")) {
+        return "You can view our menu at: /menu.html";
+      } else if (message.includes("reservation")) {
+        return "You can make a reservation at: /reservation.html";
+      } else if (message.includes("delivery")) {
+        return "Order online at: /onlinedelivery.html";
+      } else if (message.includes("feedback")) {
+        return "Leave your feedback at: /feedback.html";
+      } else if (message.includes("contact")) {
+        return "Our contact details are available at: /contact.html";
+      } else {
+        return "Sorry, I don't understand. Can you please rephrase?";
+      }
+    }
+  </script>
+
+</body>
+</html>
+

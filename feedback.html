@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      background-image: url('https://cdn.pixabay.com/photo/2021/09/20/07/38/review-6640064_640.jpg');
+      background-size:auto ;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #f28f48;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-size: 18px;
+      margin: 10px 0;
+      display: block;
+    }
+    textarea, input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #f28f48;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Feedback</h1>
+  
+  <div class="form-container">
+    <form id="feedbackForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      
+      <label for="feedback">Feedback</label>
+      <textarea id="feedback" placeholder="Your feedback" required></textarea>
+      
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+  
+  <a href="index.html" class="back-btn">Back to Home</a>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const feedback = document.getElementById('feedback').value;
+
+  const response = await fetch('http://localhost:3000/api/feedback',{
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, feedback }),
+  });
+
+  if (response.ok) {
+    alert('Thank you for your feedback!');
+    window.location.href = 'index.html';
+  } else {
+    alert('Failed to submit feedback.');
+  }
+});
+
+  </script>
+
+</body>
+</html>

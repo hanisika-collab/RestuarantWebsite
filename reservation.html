@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      background-image: url('https://catking.in/wp-content/uploads/2018/05/reservation.jpg');
+      background-size: cover;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #f28f48;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-size: 18px;
+      margin: 10px 0;
+      display: block;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #f28f48;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reserve a Table</h1>
+  
+  <div class="form-container">
+    <form id="reservationForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+      
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+      
+      <label for="time">Time</label>
+      <input type="time" id="time" required>
+      
+      <label for="people">Number of People</label>
+      <input type="number" id="people" required>
+      
+      <button type="submit">Reserve</button>
+    </form>
+  </div>
+  
+  <a href="index.html" class="back-btn">Back to Home</a>
+
+  <script>
+   document.getElementById('reservationForm').addEventListener('submit',async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const people = document.getElementById('people').value;
+
+      const response = await fetch('http://localhost:3000/api/Reservation', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, date, time,people }),
+  });
+
+  if (response.ok) {
+    alert(`your table is succuessfully reserved `);
+    window.location.href = 'index.html';
+  } else {
+    alert('Failed to reserve.');
+  }
+});
+
+  
+    
+  </script>
+
+</body>
+</html>

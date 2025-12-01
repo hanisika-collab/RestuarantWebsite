@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      background-image: url("https://i.etsystatic.com/18456566/r/il/638225/3131898120/il_fullxfull.3131898120_kjrq.jpg");
+      background-size: cover;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #f28f48;
+    }
+    .menu-section {
+      margin-bottom: 40px;
+    }
+    .food-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 10px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .food-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .food-item .details {
+      flex: 1;
+      margin-left: 20px;
+    }
+    .food-item h3 {
+      margin-bottom: 10px;
+      color: #f28f48;
+    }
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #f28f48;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Our Menu</h1>
+
+  <!-- Menu 1: North Indian Delights -->
+  <div class="menu-section">
+    <h2>Menu 1: North Indian Delights</h2>
+    <div class="food-item">
+      <img src="https://masalaandchai.com/wp-content/uploads/2022/03/Butter-Chicken.jpg" alt="Butter Chicken">
+      <div class="details">
+        <h3>Butter Chicken</h3>
+        <p>Marinated chicken cooked in a rich, creamy tomato sauce.</p>
+        <p>Price: ₹250</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/06/palak-paneer.jpg" alt="Palak Paneer">
+      <div class="details">
+        <h3>Palak Paneer</h3>
+        <p>Creamy spinach curry with paneer (Indian cheese), served with basmati rice.</p>
+        <p>Price: ₹220</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://tse3.mm.bing.net/th?id=OIP.FhC_1EIsG1i7_16O04iOBwHaHa&pid=Api&P=0&h=180" alt="Gulab Jamun">
+      <div class="details">
+        <h3>Gulab Jamun</h3>
+        <p>Deep-fried dumplings soaked in a sweet, rosewater syrup.</p>
+        <p>Price: ₹120</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu 2: South Indian Favorites -->
+  <div class="menu-section">
+    <h2>Menu 2: South Indian Favorites</h2>
+    <div class="food-item">
+      <img src="https://apollosugar.com/wp-content/uploads/2018/12/Masala-Dosa.jpg" alt="Dosa Masala">
+      <div class="details">
+        <h3>Dosa Masala</h3>
+        <p>Fermented rice and lentil crepe filled with spiced potatoes and onions.</p>
+        <p>Price: ₹200</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://glebekitchen.com/wp-content/uploads/2019/03/saagaloofrontspoon.jpg" alt="Sag Aloo">
+      <div class="details">
+        <h3>Sag Aloo</h3>
+        <p>Spinach curry with potatoes, onions, and garlic, served with steamed basmati rice.</p>
+        <p>Price: ₹240</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://s3.envato.com/files/290789093/DSC_8936.jpg" alt="Idli Sambar">
+      <div class="details">
+        <h3>Idli Sambar</h3>
+        <p>Steamed rice cakes served with a spicy lentil-based vegetable stew.</p>
+        <p>Price: ₹180</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu 3: Street Food Specials -->
+  <div class="menu-section">
+    <h2>Menu 3: Street Food Specials</h2>
+    <div class="food-item">
+      <img src="https://2.bp.blogspot.com/-OU_L_dlS_G0/Wx9rVpMKeVI/AAAAAAAAAEE/lL6pyCPBVoQkBxbpYZg9wRt6-Lce51C7ACLcBGAs/s1600/imperial%2Binn.jpg" alt="Chole Bhature">
+      <div class="details">
+        <h3>Chole Bhature</h3>
+        <p>Spicy chickpea curry served with a deep-fried, puffed bread.</p>
+        <p>Price: ₹150</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://www.cookwithkushi.com/wp-content/uploads/2016/10/best_mumbai_street_style_pav_bhaji_recipe.jpg" alt="Pav Bhaji">
+      <div class="details">
+        <h3>Pav Bhaji</h3>
+        <p>Mixed vegetable curry served with buttered bread.</p>
+        <p>Price: ₹120</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://www.rasoirani.com/wp-content/uploads/2020/06/recipe-of-jalebi-800x800.jpg" alt="Jalebi">
+      <div class="details">
+        <h3>Jalebi</h3>
+        <p>Crunchy, fermented batter fried and soaked in a sweet syrup.</p>
+        <p>Price: ₹100</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu 4: Popular Indian Snacks -->
+  <div class="menu-section">
+    <h2>Menu 4: Popular Indian Snacks</h2>
+    <div class="food-item">
+      <img src="https://cdn.cookmonkeys.es/recetas/medium/samosa-vegetal-13638.jpg" alt="Samosas">
+      <div class="details">
+        <h3>Samosas</h3>
+        <p>Crunchy fried or baked pastries filled with spiced potatoes and peas.</p>
+        <p>Price: ₹80</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://3.bp.blogspot.com/-TCLMMQbXfYA/VpreFZTJWpI/AAAAAAAAMfM/7FRyTATdcuQ/s1600/rajkachori1.jpg" alt="Kachoris">
+      <div class="details">
+        <h3>Kachoris</h3>
+        <p>Flaky, crispy bread puffs filled with spiced potatoes and onions.</p>
+        <p>Price: ₹100</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://www.thecuriouschickpea.com/wp-content/uploads/2020/11/kale-pakoras-1.jpg" alt="Pakoras">
+      <div class="details">
+        <h3>Pakoras</h3>
+        <p>Fried vegetable fritters served with a side of tangy chutney.</p>
+        <p>Price: ₹120</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu 5: Indian Desserts -->
+  <div class="menu-section">
+    <h2>Menu 5: Indian Desserts</h2>
+    <div class="food-item">
+      <img src="https://i.pinimg.com/originals/f5/f8/42/f5f842cb91597146df97a40f962fa699.jpg" alt="Ras Malai">
+      <div class="details">
+        <h3>Ras Malai</h3>
+        <p>Creamy paneer dessert soaked in sweet, cardamom-infused milk.</p>
+        <p>Price: ₹180</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://assets.telegraphindia.com/telegraph/2022/Aug/1660047290_size-900x506-recovered-ss.jpg" alt="Barfi">
+      <div class="details">
+        <h3>Barfi</h3>
+        <p>Dense, sweet confection made with milk, sugar, and nuts.</p>
+        <p>Price: ₹150</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://i0.wp.com/www.rasoimenu.com/wp-content/uploads/2019/07/Rose-Kulfi-Recipe.jpg?fit=1920%2C1080&ssl=1" alt="Kulfi">
+      <div class="details">
+        <h3>Kulfi</h3>
+        <p>Indian-style ice cream flavored with cardamom, saffron, or mango.</p>
+        <p>Price: ₹100</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu 6: Regional Indian Specialties -->
+  <div class="menu-section">
+    <h2>Menu 6: Regional Indian Specialties</h2>
+    <div class="food-item">
+      <img src="https://leyaana.com/wp-content/uploads/2022/04/thjrkjh-scaled.jpeg" alt="Hyderabadi Biryani">
+      <div class="details">
+        <h3>Hyderabadi Biryani</h3>
+        <p>Aromatic rice dish made with basmati rice, meat or vegetables, and spices.</p>
+        <p>Price: ₹250</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201604/appam-with-veg-stew-story_647_042216063314.jpg" alt="Kerala Appam">
+      <div class="details">
+        <h3>Kerala Appam</h3>
+        <p>Thin, crispy rice and coconut milk pancake served with vegetable stew.</p>
+        <p>Price: ₹200</p>
+      </div>
+    </div>
+
+    <div class="food-item">
+      <img src="https://www.enhanceyourpalate.com/wp-content/uploads/Dal-Bati-Churma-3333-600x764.jpg" alt="Rajasthani Dal Baati">
+      <div class="details">
+        <h3>Rajasthani Dal Baati</h3>
+        <p>Hearty lentil curry served with crispy, flaky bread and rice.</p>
+        <p>Price: ₹220</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-btn">Back to Home</a>
+
+</body>
+</html>
